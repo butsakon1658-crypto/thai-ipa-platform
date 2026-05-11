@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>I LOVE THAI · เรียนภาษาไทยด้วย IPA</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #faf7f0;  /* สีเบจอ่อน */
+            font-family: 'Prompt', 'Sukhumvit Set', system-ui, -apple-system, sans-serif;
+            padding: 24px 20px 60px;
+            color: #2c3e2f;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        /* ===== โลโก้ section ===== */
+        .logo-area {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .logo-box {
+            background: #e6f4ea;
+            display: inline-block;
+            padding: 12px 32px;
+            border-radius: 80px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        .logo-box h1 {
+            font-size: 2.2rem;
+            letter-spacing: 2px;
+            background: linear-gradient(135deg, #1f5e3a, #3a8c5e);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+        .logo-box p {
+            font-size: 0.85rem;
+            color: #5a7c5f;
+            margin-top: 4px;
+        }
+
+        /* ===== 卡片ทั่วไป ===== */
+        .card {
+            background: white;
+            border-radius: 40px;
+            padding: 24px 28px;
+            margin-bottom: 28px;
+            box-shadow: 0 12px 28px rgba(0,0,0,0.06);
+            border: 1px solid #e0e7d9;
+        }
+
+        /* ส่วนแสดงคะแนน */
+        .score-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            background: #e9f3ea;
+            border-radius: 60px;
+            padding: 12px 24px;
+            margin-bottom: 28px;
+        }
+        .score-badge {
+            background: #2c6e3c;
+            color: white;
+            padding: 6px 18px;
+            border-radius: 40px;
+            font-weight: bold;
+        }
+
+        /* ข้อมูลครู */
+        .teacher-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+            margin-top: 12px;
+        }
+        .teacher-card {
+            flex: 1;
+            min-width: 240px;
+            background: #fefcf7;
+            border-radius: 32px;
+            padding: 20px;
+            border-left: 6px solid #4c8b5e;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+        }
+        .teacher-name {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #2b5e3b;
+        }
+        .teacher-title {
+            font-weight: 600;
+            color: #b4883a;
+            font-size: 0.85rem;
+            margin: 6px 0;
+        }
+        .teacher-exp {
+            font-size: 0.9rem;
+            line-height: 1.4;
+            margin: 12px 0;
+            color: #3e4a3a;
+        }
+        .contact {
+            font-size: 0.8rem;
+            background: #f0f2eb;
+            padding: 8px 12px;
+            border-radius: 24px;
+        }
+
+        /* แบบฝึกหัด */
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            border-bottom: 2px dashed #cbdcc2;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        .quiz-type {
+            background: #e0ecda;
+            padding: 4px 14px;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #2b6e3c;
+        }
+        .ipa-big {
+            font-family: 'Courier New', monospace;
+            font-size: 2.2rem;
+            background: #ecf3e6;
+            display: inline-block;
+            padding: 8px 24px;
+            border-radius: 60px;
+            margin: 12px 0;
+        }
+        .thai-big {
+            font-size: 2rem;
+            font-weight: 500;
+            background: #fef3da;
+            padding: 8px 26px;
+            border-radius: 60px;
+        }
+        .options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+            margin: 24px 0 15px;
+        }
+        .opt-btn {
+            background: #f2f6ef;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.1s;
+        }
+        .opt-btn.selected {
+            background: #4c8b5e;
+            color: white;
+        }
+        .input-field {
+            width: 100%;
+            padding: 14px;
+            font-size: 1.1rem;
+            border: 1px solid #cfdec5;
+            border-radius: 60px;
+            text-align: center;
+            margin: 12px 0;
+        }
+        button.primary {
+            background: #3f7852;
+            color: white;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .feedback {
+            margin-top: 16px;
+            padding: 10px;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 0.85rem;
+        }
+        .correct-fb { background: #dff0e2; color: #1f623b; }
+        .wrong-fb { background: #ffedea; color: #bc5442; }
+        .speaker-icon {
+            background: none;
+            font-size: 1.4rem;
+            cursor: pointer;
+            border: none;
+        }
+        footer {
+            text-align: center;
+            font-size: 0.7rem;
+            color: #9aaa8c;
+            margin-top: 30px;
+        }
+        @media (max-width: 700px) {
+            .card { padding: 20px; }
+            .ipa-big { font-size: 1.6rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <!-- โลโก้ I LOVE THAI LANGUAGE ตามภาพ -->
+    <div class="logo-area">
+        <div class="logo-box">
+            <h1>🇹🇭 I LOVE THAI <span style="font-weight:400;">LANGUAGE</span> 🇹🇭</h1>
+            <p>เรียนรู้ภาษาไทยผ่านสัทอักษร · ฝึกฝนทุกทักษะ</p>
+        </div>
+    </div>
+
+    <!-- ตัวนับคะแนน -->
+    <div class="score-section">
+        <span>📚 แบบฝึกหัดเสริมทักษะ (IPA + เสียง)</span>
+        <span class="score-badge" id="scoreDisplay">คะแนน: 0 / 0</span>
+    </div>
+
+    <!-- ส่วนข้อมูลครูและประสบการณ์ (จากไฟล์ที่ส่งมา) -->
+    <div class="card">
+        <h3 style="margin-bottom: 12px;">👩‍🏫 ผู้สอน & ผู้จัดทำ</h3>
+        <div class="teacher-grid">
+            <!-- Kruu Jang -->
+            <div class="teacher-card">
+                <div class="teacher-name">Natayathon Intarakumhang</div>
+                <div class="teacher-title">Kruu Jang · Professional Thai Instructor</div>
+                <div class="teacher-exp">✨ 15+ years experience · Specializes in listening, speaking, reading, writing from beginner to advanced. Flexible personalized lessons to help you speak Thai naturally.</div>
+                <div class="contact">📩 khruujang@gmail.com · 📞 095 226 9196 · 💬 LINE: jangintara</div>
+                <div style="font-size:0.75rem; margin-top:8px;">✅ Private 400 THB/hr · Group & Online/In-person (Phitsanulok)</div>
+            </div>
+            <!-- Kratai -->
+            <div class="teacher-card">
+                <div class="teacher-name">Butsakon Kaeo-am</div>
+                <div class="teacher-title">Kru Kratai · M.A. in Thai (Naresuan University)</div>
+                <div class="teacher-exp">📖 Integrating linguistic principles + modern media literacy. Focus on Thai customs, traditions & creative learning materials. Empowering learners to communicate in daily life with deep cultural appreciation.</div>
+                <div class="contact">🎯 เป้าหมาย: สื่อสารอย่างเหมาะสม + เข้าใจคุณค่าไทย</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =================== แบบฝึกหัด 3 ข้อ (IPA + interactive) ================== -->
+    <div class="card" id="quizCard1">
+        <div class="quiz-header"><span class="quiz-type">🎯 จับคู่สัทอักษร → คำไทย</span><button class="speaker-icon" id="speakIPA1">🔊</button></div>
+        <div style="text-align:center;"><span class="ipa-big" id="ipaQuestion1">/phǒm/</span></div>
+        <div class="options" id="optionsContainer1"></div>
+        <div class="action-row" style="text-align:center;"><button id="checkBtn1" class="primary">ตรวจคำตอบ</button></div>
+        <div id="feedback1" class="feedback"></div>
+    </div>
+
+    <div class="card" id="quizCard2">
+        <div class="quiz-header"><span class="quiz-type">✍️ เขียนไทยจาก IPA</span><button class="speaker-icon" id="speakIPA2">🔊</button></div>
+        <div style="text-align:center;"><span class="ipa-big" id="ipaQuestion2">/rɤːn/</span></div>
+        <input type="text" id="thaiInput2" class="input-field" placeholder="พิมพ์คำภาษาไทย เช่น ร้อน">
+        <div style="text-align:center;"><button id="checkBtn2" class="primary">ตรวจคำตอบ</button></div>
+        <div id="feedback2" class="feedback"></div>
+    </div>
+
+    <div class="card" id="quizCard3">
+        <div class="quiz-header"><span class="quiz-type">🎵 เลือกวรรณยุกต์ให้ตรงกับ IPA</span><button class="speaker-icon" id="speakIPA3">🔊</button></div>
+        <div style="text-align:center;"><span class="thai-big">ค___า</span>    <span class="ipa-big" id="ipaQuestion3">/kʰâː/</span></div>
+        <div class="options" id="toneOptions"></div>
+        <div style="text-align:center;"><button id="checkBtn3" class="primary">ยืนยันวรรณยุกต์</button></div>
+        <div id="feedback3" class="feedback"></div>
+    </div>
+
+    <footer>🇹🇭 ระบบออกเสียงโดย Web Speech API · กด🔊เพื่อฟังตัวอย่าง · ออกแบบมาเพื่อชาวต่างชาติโดยเฉพาะ</footer>
+</div>
+
+<script>
+    // =============== ระบบคะแนน ===============
+    let score = 0, totalAnswered = 0;
+    let qStatus = { q1: false, q2: false, q3: false };
+    function updateUI() { document.getElementById('scoreDisplay').innerText = `คะแนน: ${score} / ${totalAnswered}`; }
+    function addIfNew(qId) {
+        if (!qStatus[qId]) { qStatus[qId] = true; score++; totalAnswered++; updateUI(); return true; }
+        return false;
+    }
+
+    // =============== ข้อ 1 (จับคู่) ===============
+    const q1 = { ipa: "/phǒm/", correct: "ผม", options: ["ผม", "พ้ม", "พรหม", "ผอม"] };
+    let selected1 = null;
+    function renderQ1() {
+        const div = document.getElementById('optionsContainer1');
+        div.innerHTML = '';
+        q1.options.forEach(opt => {
+            const btn = document.createElement('button');
+            btn.innerText = opt; btn.classList.add('opt-btn');
+            if (selected1 === opt) btn.classList.add('selected');
+            btn.onclick = () => { selected1 = opt; renderQ1(); };
+            div.appendChild(btn);
+        });
+    }
+    document.getElementById('checkBtn1').onclick = () => {
+        const fb = document.getElementById('feedback1');
+        if (!selected1) { fb.innerHTML = '❌ กรุณาเลือกตัวเลือก'; fb.className='feedback wrong-fb'; return; }
+        if (selected1 === q1.correct) {
+            addIfNew('q1'); fb.innerHTML = '✅ ถูก! /phǒm/ = "ผม" (I)'; fb.className='feedback correct-fb';
+        } else { fb.innerHTML = `❌ ผิดครับ คำตอบที่ถูกคือ "${q1.correct}"`; fb.className='feedback wrong-fb'; }
+        if (selected1 === q1.correct && !qStatus.q1) { addIfNew('q1'); updateUI(); }
+    };
+
+    // =============== ข้อ 2 (เขียน) /rɤːn/ = ร้อน ===============
+    document.getElementById('checkBtn2').onclick = () => {
+        const ans = document.getElementById('thaiInput2').value.trim();
+        const fb = document.getElementById('feedback2');
+        if (ans === "") { fb.innerHTML = '📝 โปรดพิมพ์คำตอบ'; fb.className='feedback wrong-fb'; return; }
+        if (ans === "ร้อน") {
+            addIfNew('q2'); fb.innerHTML = '✅ ถูกต้อง! /rɤːn/ = ร้อน (hot)'; fb.className='feedback correct-fb';
+        } else { fb.innerHTML = `❌ "${ans}" ไม่ถูก เสียง /rɤːn/ คือ "ร้อน"`; fb.className='feedback wrong-fb'; }
+        if (ans === "ร้อน" && !qStatus.q2) { addIfNew('q2'); updateUI(); }
+    };
+
+    // =============== ข้อ 3 วรรณยุกต์ (ไม้โท) ===============
+    const toneList = ["่  (เอก)", "้  (โท)", "๊ (ตรี)", "๋ (จัตวา)", "ไม่มี (สามัญ)"];
+    let selectedTone = null;
+    function renderTones() {
+        const div = document.getElementById('toneOptions');
+        div.innerHTML = '';
+        toneList.forEach(t => {
+            const btn = document.createElement('button');
+            btn.innerText = t; btn.classList.add('opt-btn');
+            if (selectedTone === t) btn.classList.add('selected');
+            btn.onclick = () => { selectedTone = t; renderTones(); };
+            div.appendChild(btn);
+        });
+    }
+    document.getElementById('checkBtn3').onclick = () => {
+        const fb = document.getElementById('feedback3');
+        if (!selectedTone) { fb.innerHTML = '⚠️ เลือกวรรณยุกต์ก่อน'; fb.className='feedback wrong-fb'; return; }
+        if (selectedTone === "้  (โท)") {
+            addIfNew('q3'); fb.innerHTML = '🎉 ถูกต้อง! /kʰâː/ ต้องใส่ไม้โท เช่น ข้า, ค้า'; fb.className='feedback correct-fb';
+        } else { fb.innerHTML = `❌ ไม่ถูกต้อง: /kʰâː/ เป็นเสียงโท (ไม้โท) แบบ "ข้า"`; fb.className='feedback wrong-fb'; }
+        if (selectedTone === "้  (โท)" && !qStatus.q3) { addIfNew('q3'); updateUI(); }
+    };
+
+    // ระบบเสียงอ่าน (Thai)
+    function speak(txt) { 
+        if (!window.speechSynthesis) return;
+        let u = new SpeechSynthesisUtterance(txt);
+        u.lang = 'th-TH'; u.rate = 0.85;
+        window.speechSynthesis.cancel();
+        window.speechSynthesis.speak(u);
+    }
+    document.getElementById('speakIPA1').onclick = () => speak("ผม");
+    document.getElementById('speakIPA2').onclick = () => speak("ร้อน");
+    document.getElementById('speakIPA3').onclick = () => speak("ข้า");
+
+    // initial
+    renderQ1(); renderTones();
+    document.getElementById('ipaQuestion1').innerText = q1.ipa;
+    document.getElementById('ipaQuestion2').innerText = "/rɤːn/";
+    document.getElementById('ipaQuestion3').innerText = "/kʰâː/";
+    updateUI();
+</script>
+</body>
+</html>
